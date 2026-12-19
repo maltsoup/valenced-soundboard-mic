@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "valenced-plugin build",
-    "generate-index": "valenced-plugin generate-index --dist docs/pool --base-url https://example.invalid/pool --out docs/index.json"
+    "generate-index": "valenced-plugin generate-index --dist docs/pool --base-url https://maltsoup.github.io/valenced-soundboard-mic/pool --out docs/index.json"
   },
   "dependencies": {
     "@valenced/plugin-cli": "git+https://github.com/Valenced/valenced-plugin-cli.git",

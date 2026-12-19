@@ -15,9 +15,20 @@ A modified version of `mlemception.soundboardmic` (from https://67.mlem.my) pack
 
 ## Install
 
-1. Host this repo (or just `docs/`) and add your `index.json` as a Valenced plugin repository, or sideload the ZIP from `docs/pool/`.
-2. Install/enable the plugin.
-3. Join a voice channel and open the soundboard.
+Add this repository index URL to Valenced:
+
+```
+https://maltsoup.github.io/valenced-soundboard-mic/index.json
+```
+
+Or sideload the ZIP directly:
+
+```
+https://maltsoup.github.io/valenced-soundboard-mic/pool/local.soundboard-mic@1.1.0.zip
+```
+
+1. Install/enable the plugin.
+2. Join a voice channel and open the soundboard.
 
 > Note: mic injection requires the native Android component included in this plugin. If it fails to load, the plugin falls back to normal behavior.
 
