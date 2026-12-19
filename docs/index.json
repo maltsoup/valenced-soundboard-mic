@@ -9,13 +9,13 @@
       "author": "local",
       "icon": "SoundboardIcon",
       "channels": {
-        "latest": "1.1.0"
+        "latest": "1.1.1"
       },
       "versions": {
-        "1.1.0": {
-          "url": "https://maltsoup.github.io/valenced-soundboard-mic/pool/local.soundboard-mic@1.1.0.zip",
-          "sha256": "4467f76c09ea68381566e2f68db5d14c67418bb4e28cdacde95d547ab6915446",
-          "size": 17690,
+        "1.1.1": {
+          "url": "https://maltsoup.github.io/valenced-soundboard-mic/pool/local.soundboard-mic@1.1.1.zip",
+          "sha256": "68e1769870ca6c8c0c44ad72500cb40dd88703bc6664e06249cffffa15643652",
+          "size": 17684,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"

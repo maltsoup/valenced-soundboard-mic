@@ -11,6 +11,7 @@ A modified version of `mlemception.soundboardmic` (from https://67.mlem.my) pack
 ## Settings
 
 - **Play every sound through mic** — force all soundboard plays through mic.
+- **Play through mic only** — long-press any soundboard sound and choose this row in the preview sheet to play it through your mic without sending it as a soundboard effect.
 - **Unlock soundboard permissions** — make locked sounds clickable and play them through mic.
 
 ## Install
@@ -24,7 +25,7 @@ https://maltsoup.github.io/valenced-soundboard-mic/index.json
 Or sideload the ZIP directly:
 
 ```
-https://maltsoup.github.io/valenced-soundboard-mic/pool/local.soundboard-mic@1.1.0.zip
+https://maltsoup.github.io/valenced-soundboard-mic/pool/local.soundboard-mic@1.1.1.zip
 ```
 
 1. Install/enable the plugin.
@@ -34,12 +35,16 @@ https://maltsoup.github.io/valenced-soundboard-mic/pool/local.soundboard-mic@1.1
 
 ## Build / package
 
-This repo includes a ready-to-use `plugins/soundboard-mic/js/index.js` (no build step required).
+Install dependencies and build the plugin bundle first:
+
+```sh
+npm run build
+```
 
 To (re)package the zip and regenerate the index:
 
 ```sh
-python3 scripts/package.py
+python3 scripts/package.py https://maltsoup.github.io/valenced-soundboard-mic
 ```
 
 This creates `docs/pool/local.soundboard-mic@<version>.zip` and updates `docs/index.json`.

@@ -22,7 +22,13 @@ zip_path = DIST / zip_name
 # Build zip with manifest.json + dist files at root
 with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('manifest.json', json.dumps(MANIFEST, indent='\t') + '\n')
-    z.write(PLUGIN_DIR / 'js' / 'index.js', 'index.js')
+    script_src = PLUGIN_DIR / 'build' / 'js' / 'index.js'
+    if not script_src.exists():
+        raise SystemExit(
+            'Missing built script at plugins/soundboard-mic/build/js/index.js\n'
+            'Run `valenced-plugin build` (or `npm run build`) first.'
+        )
+    z.write(script_src, 'index.js')
     z.write(PLUGIN_DIR / 'loader.jar', 'loader.jar')
 
 data = zip_path.read_bytes()

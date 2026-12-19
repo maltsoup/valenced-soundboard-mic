@@ -1,7 +1,12 @@
+import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
+import { ActionSheetActionCreators } from '@valenced/discord/actions'
+import { Design } from '@valenced/discord/design'
 import { Stores } from '@valenced/discord/flux'
-import { getModules, lookupModule } from '@valenced/modules/finders'
+import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
+import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { before, instead } from '@valenced/patcher'
+import { cloneElement, createElement, isValidElement } from 'react'
 import SettingsComponent from './settings'
 import { DefaultSettings, type Settings } from './shared'
 import type { JsonStorage } from '@valenced/json-storage'
@@ -12,6 +17,7 @@ const callNativeMethod = (name: string, args: unknown[]) =>
 	native?.callNativeMethod?.(name, args) as Promise<any>
 
 let storage: JsonStorage<Settings> | undefined
+let currentLogger: any
 let nativeReady = false
 let originalCanUseSoundboardSound: ((...args: any[]) => boolean) | undefined
 let unpatchForceAudio: (() => void) | undefined
@@ -133,6 +139,34 @@ async function playThroughMic(channelId: string, sound: any, logger: any) {
 	})
 }
 
+function insertIntoRowGroup(node: any, row: any, depth = 12): any {
+	if (Array.isArray(node)) {
+		for (let i = 0; i < node.length; i++) {
+			const next = insertIntoRowGroup(node[i], row, depth)
+			if (next !== undefined) {
+				const copy = node.slice()
+				copy[i] = next
+				return copy
+			}
+		}
+		return undefined
+	}
+
+	if (depth < 0 || !isValidElement<any>(node)) return undefined
+
+	if (
+		node.props?.hasIcons === true &&
+		Array.isArray(node.props?.children)
+	) {
+		return cloneElement(node, undefined, [...node.props.children, row])
+	}
+
+	if (node.props?.children === undefined) return undefined
+
+	const next = insertIntoRowGroup(node.props.children, row, depth - 1)
+	return next === undefined ? undefined : cloneElement(node, undefined, next)
+}
+
 export default plugin<{ jsonStorage: Settings }>({
 	jsonStorage: {
 		load: true,
@@ -140,6 +174,7 @@ export default plugin<{ jsonStorage: Settings }>({
 	},
 	start({ cleanup, logger, jsonStorage }) {
 		storage = jsonStorage
+		currentLogger = logger
 
 		// Check native availability.
 		callNativeMethod('mlemsbmic.state', [])
@@ -244,6 +279,50 @@ export default plugin<{ jsonStorage: Settings }>({
 					)
 				},
 				{ max: 1 },
+			),
+		)
+
+		// Long-press sound preview sheet: add a "Play through mic only" row.
+		cleanup(
+			getModuleWithImportedPath<any>(
+				'modules/soundboard/native/SoundboardSoundPreviewActionSheet.tsx',
+				(mod) => {
+					if (typeof mod?.default !== 'function') return
+					cleanup(
+						instead(mod, 'default', function (this: any, args: any[], orig: any) {
+							const result = Reflect.apply(orig, this, args)
+							const props = args[0] ?? {}
+							const sound = props.sound ?? props.channel?.sound
+							const channel =
+								props.channel?.channel ?? props.channel ?? props.voiceChannel
+							if (!sound) return result
+
+							const row = createElement(Design.TableRow as any, {
+								icon: createElement(TableRowAssetIcon as any, {
+									name: 'MicrophoneIcon',
+								}),
+								label: 'Play through mic only',
+								onPress: () => {
+									const channelId = String(
+										channel?.id ??
+											(Stores as any).SelectedChannelStore?.getVoiceChannelId?.() ??
+											(Stores as any).SelectedChannelStore?.getChannelId?.() ??
+											'',
+									)
+									try {
+										;(ActionSheetActionCreators as any)?.hideActionSheet?.()
+									} catch {}
+									prefetchSound(sound)
+									playThroughMic(channelId, sound, currentLogger).catch((e) =>
+										currentLogger?.error?.('soundboard mic: play failed', e),
+									)
+								},
+							})
+
+							return insertIntoRowGroup(result, row) ?? result
+						}),
+					)
+				},
 			),
 		)
 

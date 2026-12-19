@@ -5,7 +5,7 @@
 	"description": "Play any soundboard sound through your mic. Optionally unlock locked sounds and force every sound through mic.",
 	"author": "local",
 	"icon": "SoundboardIcon",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
