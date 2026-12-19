@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "local Valenced plugins",
+  "description": "Local forked/modified Valenced plugins.",
+  "plugins": {
+    "local.soundboard-mic": {
+      "name": "Soundboard Mic",
+      "description": "Play any soundboard sound through your mic. Optionally unlock locked sounds and force every sound through mic.",
+      "author": "local",
+      "icon": "SoundboardIcon",
+      "channels": {
+        "latest": "1.1.0"
+      },
+      "versions": {
+        "1.1.0": {
+          "url": "https://YOUR_HOST_HERE/pool/local.soundboard-mic@1.1.0.zip",
+          "sha256": "d41a2967f812b32ff4c7bb997422cc841317a1c110dd6a2a0dca6001c5b720bf",
+          "size": 17690,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    }
+  }
+}

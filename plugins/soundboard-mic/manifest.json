@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"id": "local.soundboard-mic",
+	"name": "Soundboard Mic",
+	"description": "Play any soundboard sound through your mic. Optionally unlock locked sounds and force every sound through mic.",
+	"author": "local",
+	"icon": "SoundboardIcon",
+	"version": "1.1.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js",
+		"android": {
+			"path": "loader.jar",
+			"class": "mlem.sbmic.Loader"
+		}
+	}
+}
